@@ -1,0 +1,25 @@
+class Solution:
+    def convertToBase7(self, num: int) -> str:
+        # Trivial case
+        if num == 0:
+            return "0"
+        
+        # Handle negatives by flagging and converting to positive
+        isNegative: bool = num < 0
+        if isNegative:
+            num *= -1 
+
+        # Gather base_7 digits in a list as we pull them out
+        values: list[int] = []
+        while (num > 0):
+            values.append(num % 7)  # Gets the digit
+            num = num // 7          # Reduces the number
+        
+        # Build the string
+        result: str = "-" if isNegative else ""
+
+        # We gather our digits in reverse order, so we flip it back here
+        for num in reversed(values):
+            result += str(num)
+            
+        return result
