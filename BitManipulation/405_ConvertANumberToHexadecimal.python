@@ -1,0 +1,51 @@
+class Solution:
+    # Helper to convert nums to byte character representation
+    def getChar(self, num: int) -> str: 
+        if (0 <= num <= 9):
+            return str(num)
+        elif (num == 10):
+            return 'a'
+        elif (num == 11):
+            return 'b'
+        elif (num == 12):
+            return 'c'
+        elif (num == 13):
+            return 'd'
+        elif (num == 14):
+            return 'e'
+        else:
+            return 'f'
+    
+    # Positive values often do not require full 32-bit representation when displayed as strings
+    # We simply show the involved bytes, represented [0-f]
+    def convertPositive(self, num: int) -> str:
+        strResult: str = ""
+        while (num != 0):
+            strResult = self.getChar(num % 16) + strResult
+            num = num >> 4
+        return strResult
+
+    # Negative values will require full 32-bit representation
+    # That is, 8-bytes represented [0-f]
+    def convertNegative(self, num: int):
+        strResult: str = ""
+        # Each byte
+        for i in range(8):
+            # Grab rightmost byte
+            byteValue = (num & 0xf) 
+            # Convert result and prepend string - inverting to restore correct order
+            strResult = self.getChar(byteValue) + strResult
+            # Slide those bits out
+            num >>= 4
+        return strResult
+
+    def toHex(self, num: int) -> str:
+        # Trivial
+        if num == 0:
+            return "0"
+        # Positive - results typically read like: "1a"
+        if num > 0:
+            return self.convertPositive(num)
+        # Negative - results always read full 8 bytes: "ffffff7e"
+        else:
+            return self.convertNegative(num)
