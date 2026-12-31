@@ -1,0 +1,21 @@
+class Solution:
+    def mergeAlternately(self, word1: str, word2: str) -> str:
+        # Precise total characters our result string will need
+        combinedLength: int  = len(word1) + len(word2)
+        # Accessor for the left and right words
+        indexLeft: int = 0
+        indexRight: int = 0
+        # Answer
+        result: str = ""
+        # Keep going until our result string is equal to expected length
+        while (indexLeft + indexRight < combinedLength):
+            # Append from word 1 while characters remain
+            if indexLeft < len(word1):
+                result += word1[indexLeft]
+                indexLeft += 1
+            # Append from word 2 while characters remain
+            if indexRight < len(word2):
+                result += word2[indexRight]
+                indexRight += 1
+        return result
+        
