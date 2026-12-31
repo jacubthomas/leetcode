@@ -1,23 +1,23 @@
 class Solution {
 public:
-
     //! SOLUTION 2 - Binary Search O(log(min(m,n))) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
-        //! Unnecessary, fancy stuff for better performance
-        //! We want to ensure we're working with the smaller arrays to solve the problem faster
+        //! `Better Performance`: searching the smaller array
+        //! `Simpler Boundary Handling`: ensures the second partition index stays within bounds (b_slots = left_partition_slots - a_slots)
         if (nums1.size() > nums2.size())
             return findMedianSortedArrays(nums2, nums1);
 
         const int combinedSize = nums1.size() + nums2.size();
         //! Ensures our `anchor` median index is always contained in the left partitioned arrays
-        const int targetIndex = (combinedSize + 1)/ 2;
+        const int leftPartitionSize = (combinedSize + 1)/ 2;
 
+        //! There are M+1 possible cuts for an M-sized array (no elements, some elements, all elements)
         int left_1 = 0; int right_1 = nums1.size();
 
         while (true) {
             //! Calculate the split points
             const int mid_1 = left_1 + ((right_1 - left_1) / 2);
-            const int mid_2 = targetIndex - mid_1;
+            const int mid_2 = leftPartitionSize - mid_1;
             //! We must ensure the largest elements in the left partition, are not larger than the smallest in the right
             //! Otherwise, the median is not captured in our left
             //! Also, handle all edge cases - it is entirely possible one array feeds an entire partition
