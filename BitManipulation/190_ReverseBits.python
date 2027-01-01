@@ -1,0 +1,12 @@
+class Solution:
+    def reverseBits(self, n: int) -> int:
+        result: int = 0
+        # For each bit 
+        for i in range(32):
+            # Grab bit from the rightmost position
+            # Ascertain its value mirrored left of its origin position
+            # Add value to running sum
+            result += (n & 1) << (31 - i)
+            # Slide all bits right by 1, erasing the above captured rightmost bit
+            n >>= 1
+        return result
