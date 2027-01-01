@@ -1,0 +1,26 @@
+class Solution:
+    def getSum(self, a: int, b: int) -> int:
+        # 12 bits is enough to cover [-2000, 2000]
+        # [-2^11, 2^11 - 1]  => [-2048, 2047]
+        BIT_SIZE: int = 12
+        index: int = 0
+        sum: int = 0
+        remainder: int = 0
+        # Work from LSB -> MSB
+        for index in range(BIT_SIZE):
+            # Get the current bit from each number
+            a_bit = (a >> index) & 1
+            b_bit = (b >> index) & 1
+            # Ascertain the result of these bits, combined with carried remainder
+            a_xor_b_xor_remainder = a_bit ^ b_bit ^ remainder
+            # Update this bit in the sum
+            sum |= (a_xor_b_xor_remainder << index)
+            # Update the remainder carried forward, if any
+            remainder = (a_bit & b_bit) | (a_bit & remainder) | (b_bit & remainder)
+        # Handle Python-ism, fix our integer to 12-bits
+        # Cut out the infinite leading 1's
+        if (sum >> 11) & 1:
+            return ~(sum ^ 0xfff)
+        return sum
+
+        
