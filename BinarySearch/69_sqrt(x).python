@@ -1,0 +1,23 @@
+class Solution:
+    def mySqrt(self, x: int) -> int:
+        return self.binarySearch(x, 0, x)
+
+    def binarySearch(self, x: int, left: int, right: int) -> int:
+        # Base case - we choose right because it is the closest floored value
+        # `right = left - 1` = FLOOR
+        # `left = right + 1` = CEILING
+        if left > right:
+            return right
+        # Find (floored) midpoint in search space
+        mid: int = left + (right - left) // 2
+        # Square that midpoint
+        mid_squared: int = mid * mid
+        # Found our sqrt(x)
+        if mid_squared == x:
+            return mid
+        # Too big, look in left half
+        elif mid_squared > x:
+            return self.binarySearch(x, left, mid - 1)
+        # Too small, look in right half
+        else:
+            return self.binarySearch(x, mid + 1, right)
