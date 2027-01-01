@@ -1,0 +1,58 @@
+class Solution:
+    def search(self, nums: list[int], target: int) -> int:
+        # Use binary search to identify the split
+        SPLIT_INDEX: int = self.binarySearchSplit(nums, 0, len(nums)-1)
+
+        # Use binary search to identify the target in either partition
+        if SPLIT_INDEX == -1:
+            return self.binarySearchRetrieveValue(nums, target, 0, len(nums)-1)
+        LEFT_PARTITION_INDEX = self.binarySearchRetrieveValue(nums, target, 0, SPLIT_INDEX)
+        if (LEFT_PARTITION_INDEX != -1):
+            return LEFT_PARTITION_INDEX
+        RIGHT_PARTITION_INDEX = self.binarySearchRetrieveValue(nums, target, SPLIT_INDEX+1, len(nums)-1)
+        if (RIGHT_PARTITION_INDEX != -1):
+            return RIGHT_PARTITION_INDEX
+
+        return -1
+        
+    # @return index before split - following index will point to rotation
+    def binarySearchSplit(self, NUMS: list[int], LEFT: int, RIGHT: int) -> int:
+        # This input array is not actually rotated
+        if (LEFT > RIGHT):
+            return -1
+        
+        MID: int = LEFT + (RIGHT - LEFT) // 2
+        
+        # Check for our split point here, avoid bad access
+        # (mid, mid+1)
+        if MID + 1 < len(NUMS) and NUMS[MID] > NUMS[MID+1]:
+            return MID
+        # (mid-1, mid)
+        elif MID - 1 > -1 and NUMS[MID-1] > NUMS[MID]:
+            return MID - 1
+        
+        # Split is identified in the back half
+        if NUMS[MID] > NUMS[RIGHT]:
+            return self.binarySearchSplit(NUMS, MID + 1, RIGHT)
+        # We have surpassed the split point
+        # Look in lower half
+        return self.binarySearchSplit(NUMS, LEFT, MID - 1)
+
+    # @return `target` value or `-1` if not present in range
+    def binarySearchRetrieveValue(self, NUMS: list[int], TARGET: int, LEFT: int, RIGHT: int) -> int:
+        # Target value is not present in our search range
+        if (LEFT > RIGHT):
+            return -1
+
+        MID: int = LEFT + (RIGHT - LEFT) // 2
+        
+        # Found our target
+        if NUMS[MID] == TARGET:
+            return MID
+        # Keep looking in back half
+        elif NUMS[MID] < TARGET:
+            return self.binarySearchRetrieveValue(NUMS, TARGET, MID + 1, RIGHT)
+        # Look in lower half
+        else:
+            return self.binarySearchRetrieveValue(NUMS, TARGET, LEFT, MID - 1)
+
